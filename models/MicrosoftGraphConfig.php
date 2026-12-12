@@ -14,9 +14,11 @@ namespace Osmium\Services\MicrosoftGraph\Models;
  */
 class MicrosoftGraphConfig
 {
+    /** @var ?\stdClass */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/microsoft-graph.json.php';
 
+    /** @return \stdClass */
     public static function get(): object
     {
         $configLoaded = self::$config !== null;
@@ -30,7 +32,7 @@ class MicrosoftGraphConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -64,6 +66,7 @@ class MicrosoftGraphConfig
             && ($config->clientSecret ?? '') !== '';
     }
 
+    /** @return \stdClass */
     private static function defaults(): object
     {
         return (object) [

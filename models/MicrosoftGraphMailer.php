@@ -27,6 +27,7 @@ class MicrosoftGraphMailer implements MailerInterface
     private const SEND_MAIL_URL_TEMPLATE = 'https://graph.microsoft.com/v1.0/users/%s/sendMail';
     private const GRAPH_SCOPE = 'https://graph.microsoft.com/.default';
 
+    /** @param \Osmium\Core\Config $config */
     public function __construct(private object $config) {}
 
     /**
@@ -118,7 +119,7 @@ class MicrosoftGraphMailer implements MailerInterface
         $ch = \curl_init($sendMailUrl);
         \curl_setopt_array($ch, [
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => \json_encode($payload),
+            CURLOPT_POSTFIELDS => \json_encode($payload) ?: '',
             CURLOPT_HTTPHEADER => [
                 'Authorization: Bearer ' . $token,
                 'Content-Type: application/json',

@@ -18,6 +18,7 @@ use Osmium\Core\Library\MailDiagnosticsInterface;
  */
 class MicrosoftGraphDiagnostics implements MailDiagnosticsInterface
 {
+    /** @param \Osmium\Core\Config $config */
     public function __construct(private object $config) {}
 
     /**
