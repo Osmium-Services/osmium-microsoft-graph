@@ -14,6 +14,9 @@ class MicrosoftGraphMailProvider
 
     /**
      * mail.providers - advertise Microsoft 365 Mail and whether it can send now.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
      */
     public static function provider(array $payload): array
     {
