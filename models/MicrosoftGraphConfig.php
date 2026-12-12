@@ -21,8 +21,9 @@ class MicrosoftGraphConfig
     /** @return \stdClass */
     public static function get(): object
     {
-        $configLoaded = self::$config !== null;
-        if ($configLoaded) return self::$config;
+        $cachedConfig = self::$config;
+        $configLoaded = $cachedConfig !== null;
+        if ($configLoaded) return $cachedConfig;
 
         $configFile = self::$configPath;
 
